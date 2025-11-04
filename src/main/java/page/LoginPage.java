@@ -1,5 +1,6 @@
 package page;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -25,32 +26,38 @@ public class LoginPage extends BasePage
         super(driver);
     }
 
+    @Step("Click SignUp Link")
     public void clickSignUpLink()
     {
         driver.findElement(signUpLink).click();
     }
 
+    @Step("Check if login page loaded")
     public boolean isPageLoaded()
     {
         waitForLoading(signUpLink);
         return driver.findElement(signUpLink).isDisplayed();
     }
 
+    @Step("Fill email field")
     public void fillEmail(String email)
     {
         driver.findElement(emailInput).sendKeys(email);
     }
 
+    @Step("Fill password field")
     public void fillPassword(String password)
     {
         driver.findElement(passwordInput).sendKeys(password);
     }
 
+    @Step("Click Enter button")
     public void clickEnterBtn()
     {
         driver.findElement(enterBtn).click();
     }
 
+    @Step("Click Recover password link")
     public void clickRecoverPasswordLink()
     {
         driver.findElement(recoverPasswordLink).click();

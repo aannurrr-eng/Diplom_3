@@ -1,5 +1,6 @@
 package page;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -16,6 +17,7 @@ public class BasePage {
         objWait = new WebDriverWait(driver, Duration.ofSeconds(3));
     }
 
+    @Step("Wait for loading")
     protected void waitForLoading(By sel)
     {
         objWait.until(ExpectedConditions.visibilityOfElementLocated(sel));
